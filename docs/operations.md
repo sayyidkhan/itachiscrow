@@ -20,6 +20,8 @@ This describes the current Sites Worker implementation. Historical verification 
 
 ### Private configuration
 
+`OPENAI_TEXT_MODEL` defaults to `gpt-6-sol` for chat, travel research/planning and GPT-Live's delegated command reasoning. Existing deployments with a private config or runtime override must update that setting separately. Voice audio uses `OPENAI_LIVE_MODEL`; generated images use `OPENAI_IMAGE_MODEL`.
+
 Keep `OPENAI_API_KEY`, `CROW_MAPS_KEY1`, `CROW_MAPS_KEY2`, further numbered keys and `PUBLIC_ORIGIN` in `.env` or the service environment. Copy `config.example.json` to root `config.json` for everything else. Both files are private (permissions `600`), ignored by Git and must stay outside `dist/`. JSON configuration is never served over HTTP. Restart the Zo service after editing either file.
 
 If upgrading from the JSON-based OpenAI configuration, move the existing `OPENAI_API_KEY` value to `.env` (or the deployment's runtime secrets) and remove that property from `config.json` before restarting or building. The loader rejects OpenAI keys in JSON, including explicitly selected build configs, so they cannot be embedded in the Worker bundle.

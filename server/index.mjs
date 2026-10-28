@@ -59,7 +59,7 @@ export function createConfig(env = process.env) {
     apiKey: env.OPENAI_API_KEY?.trim() || '',
     liveModel: env.OPENAI_LIVE_MODEL?.trim() || 'gpt-live-1',
     imageModel: env.OPENAI_IMAGE_MODEL?.trim() || 'gpt-image-2.5-flare',
-    planModel: env.OPENAI_TEXT_MODEL?.trim() || 'gpt-5.6-terra',
+    planModel: env.OPENAI_TEXT_MODEL?.trim() || 'gpt-6-sol',
     instagramToken: env.INSTAGRAM_ACCESS_TOKEN?.trim() || '',
     instagramUserId: env.INSTAGRAM_USER_ID?.trim() || '',
     instagramVersion: /^v\d+\.\d+$/.test(env.INSTAGRAM_GRAPH_VERSION || '') ? env.INSTAGRAM_GRAPH_VERSION : 'v25.0',
